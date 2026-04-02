@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Agent</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow">Word Agent</div>
+        <h1>Rewrite selected text with AI.</h1>
+        <p>Prompt the model, preview the replacement, then apply it back into Word only if you accept it.</p>
+      </header>
+
+      <section class="card composer-card">
+        <label class="label" for="instruction">Instruction</label>
+        <textarea id="instruction" class="textarea" rows="4" placeholder="Make this clearer and more academic."></textarea>
+        <div class="actions">
+          <button id="pin-button" class="button ghost">Open with Word</button>
+          <button id="rewrite-button" class="button primary">Generate edit</button>
+          <button id="accept-button" class="button secondary" disabled>Accept</button>
+          <button id="reject-button" class="button ghost" disabled>Reject</button>
+        </div>
+        <p id="status" class="status">Select text in Word and ask for an edit.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card preview">
+          <div class="preview-header">
+            <h2>Original</h2>
+          </div>
+          <pre id="original-text" class="preview-box empty">Nothing selected yet.</pre>
+        </article>
+
+        <article class="card preview">
+          <div class="preview-header">
+            <h2>Proposed</h2>
+          </div>
+          <pre id="proposed-text" class="preview-box empty">Waiting for a suggestion.</pre>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="preview-header">
+          <h2>Summary</h2>
+        </div>
+        <p id="summary" class="summary">The model output will appear here.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/taskpane.js"></script>
+  </body>
+</html>
