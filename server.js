@@ -148,26 +148,21 @@ async function handleRewrite(request, response) {
   try {
     const body = JSON.parse(rawBody || '{}');
     const instruction = String(body.instruction || '').trim();
-    const context = body.context || {};
+    const selectedText = String(body.selectedText || '');
 
     if (!instruction) {
       sendJson(response, 400, { error: 'Instruction is required.' });
       return;
     }
 
-    if (!String(context.selectedText || '').trim()) {
+    if (!selectedText.trim()) {
       sendJson(response, 400, { error: 'Selected text is required.' });
       return;
     }
 
     const result = await rewriteWithModel({
       instruction,
-      context: {
-        selectedText: String(context.selectedText || ''),
-        selectedHtml: String(context.selectedHtml || ''),
-        paragraphTexts: Array.isArray(context.paragraphTexts) ? context.paragraphTexts : [],
-        formatting: context.formatting || {}
-      }
+      selectedText
     });
 
     sendJson(response, 200, result);

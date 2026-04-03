@@ -1,4 +1,4 @@
-import { applySuggestionToTarget, clearPreviewInDocument, readSelectionContext, replaceSelection, showPreviewInDocument } from './word.js';
+import { applySuggestionToTarget, clearPreviewInDocument, readSelectionContext, replaceSelection } from './word.js';
 
 const state = {
   latestSuggestion: null,
@@ -133,7 +133,7 @@ async function generateEdit() {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ instruction, context })
+      body: JSON.stringify({ instruction, selectedText: context.selectedText })
     });
 
     const payload = await response.json();
@@ -147,14 +147,9 @@ async function generateEdit() {
       proposed: payload.replacement,
       summary: payload.summary || 'Ready to apply.'
     });
-    await showPreviewInDocument(payload.replacement);
     elements.acceptButton.disabled = false;
     elements.rejectButton.disabled = false;
-    setStatus(
-      isBrowserWordHost()
-        ? 'Preview is shown in the pane. Keep the same text selected in Word, then Accept to apply it.'
-        : 'Preview highlighted in Word. Accept to apply or Reject to remove it.'
-    );
+    setStatus('Preview is shown in the pane. Accept to apply or Reject to discard.');
   } catch (error) {
     setStatus(formatError(error, 'Unexpected error.'), 'error');
   }

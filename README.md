@@ -41,19 +41,17 @@ npm start
 
 The backend uses OpenAI-compatible chat completions by default.
 
-Required:
+Default Gemini setup:
 
-- `AI_API_KEY` or `OPENAI_API_KEY`
-
-Optional:
-
-- `AI_BASE_URL` or `OPENAI_BASE_URL`
-- `AI_MODEL` or `OPENAI_MODEL`
-
-For Gemini with the OpenAI-compatible API, use:
-
+- `AI_API_KEY=<your Gemini API key>`
 - `AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`
 - `AI_MODEL=gemini-2.5-flash`
+
+Alternative providers:
+
+- `OpenAI`: `AI_BASE_URL=https://api.openai.com/v1`
+- `Ollama`: `AI_BASE_URL=http://localhost:11434/v1`
+- `Hugging Face`: `AI_BASE_URL=https://api-inference.huggingface.co/v1`
 
 Do not commit `.env` to source control.
 
